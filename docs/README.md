@@ -85,3 +85,4 @@
 - [Aula 081 - Isolando Kafka e PostgreSQL nos testes](aulas/081.md)
 - [Aula 082 - Verificando recuperação e idempotência](aulas/082.md)
 - [Aula 083 - Confirmando a entrega na DLT](aulas/083.md)
+- [Aula 084 - Iniciando React com Vite e TypeScript](aulas/084.md)
