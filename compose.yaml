@@ -24,5 +24,21 @@ services:
       interval: 5s
       timeout: 3s
       retries: 15
+  notification-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: notifier
+      POSTGRES_DB: notification_db
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${NOTIFICATION_DB_PORT:-5433}:5432"
+    volumes:
+      - notifications:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U notifier -d notification_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 volumes:
   users:
+  notifications:
