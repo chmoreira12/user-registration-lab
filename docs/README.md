@@ -156,3 +156,4 @@
 - [Aula 149 - Construindo a pipeline declarativa - parte 1](aulas/149.md)
 - [Aula 150 - Construindo a pipeline declarativa - parte 2](aulas/150.md)
 - [Aula 151 - Aguardando a decisão de qualidade no SonarQube](aulas/151.md)
+- [Aula 152 - Publicando as imagens no registro local](aulas/152.md)

@@ -54,5 +54,16 @@ pipeline {
                 }
             }
         }
+        stage('Imagens') {
+            steps {
+                sh 'bash scripts/images.sh "$IMAGE_TAG"'
+            }
+        }
+        stage('Registry local') {
+            when { expression { params.PUBLISH } }
+            steps {
+                sh 'bash scripts/publish.sh "$IMAGE_TAG"'
+            }
+        }
     }
 }
