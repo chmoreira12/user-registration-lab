@@ -162,3 +162,4 @@
 - [Aula 155 - Disputando o mesmo e-mail em duas requisições](aulas/155.md)
 - [Aula 156 - Ensaiando escala, atualização e rollback](aulas/156.md)
 - [Aula 157 - Configurando um agente Jenkins no Ubuntu](aulas/157.md)
+- [Aula 158 - Relacionando métricas, logs e falhas](aulas/158.md)
