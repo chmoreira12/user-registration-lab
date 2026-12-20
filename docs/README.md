@@ -14,3 +14,4 @@
 - [Aula 012 - Delimitando as entradas de login e edição](aulas/012.md)
 - [Aula 013 - Expondo somente os campos do perfil](aulas/013.md)
 - [Aula 014 - Configurando BCrypt](aulas/014.md)
+- [Aula 015 - Representando erros de negócio](aulas/015.md)
