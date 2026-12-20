@@ -122,3 +122,4 @@
 - [Aula 115 - Empacotando o consumidor de notificações](aulas/115.md)
 - [Aula 116 - Servindo as rotas do React com Nginx](aulas/116.md)
 - [Aula 117 - Roteando as duas APIs pelo mesmo endereço](aulas/117.md)
+- [Aula 118 - Entregando o frontend como arquivos estáticos](aulas/118.md)
