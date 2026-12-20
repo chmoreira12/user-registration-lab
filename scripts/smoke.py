@@ -1,0 +1,37 @@
+"""Exercita a API local e deixa uma conta fictícia para inspeção."""
+import json
+import os
+import secrets
+from urllib.request import Request, urlopen
+from uuid import uuid4
+
+BASE = "http://127.0.0.1:" + os.getenv("SERVER_PORT", "8080") + "/api/v1"
+
+
+def call(method, path, data=None, token=None, expected=200):
+    headers = {"Content-Type": "application/json"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    body = json.dumps(data).encode() if data is not None else None
+    request = Request(BASE + path, data=body, headers=headers, method=method)
+    with urlopen(request, timeout=10) as response:
+        print(method, path, response.status)
+        if response.status != expected:
+            raise RuntimeError(f"Esperava HTTP {expected}")
+        return json.load(response)
+
+
+def main():
+    credentials = {"email": f"{uuid4()}@example.com", "password": secrets.token_urlsafe(18)}
+    created = call("POST", "/auth/register", dict(credentials, name="Ana"), expected=201)
+    token = call("POST", "/auth/login", credentials)["accessToken"]
+    before = call("GET", "/users/me", token=token)
+    call("PATCH", "/users/me", {"name": "Lia"}, token)
+    after = call("GET", "/users/me", token=token)
+    if before["id"] != created["id"] or before["name"] != "Ana" or after != dict(before, name="Lia"):
+        raise RuntimeError("O perfil retornado não corresponde ao cadastro e à edição.")
+    print("Cadastro, login, consulta e atualização confirmados.")
+
+
+if __name__ == "__main__":
+    main()

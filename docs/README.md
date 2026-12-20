@@ -46,3 +46,4 @@
 - [Aula 044 - Verificando isolamento entre dois perfis](aulas/044.md)
 - [Aula 045 - Verificando OpenAPI e CORS](aulas/045.md)
 - [Aula 046 - Medindo a cobertura com JaCoCo](aulas/046.md)
+- [Aula 047 - Exercitando a API por HTTP](aulas/047.md)
