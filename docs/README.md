@@ -77,3 +77,4 @@
 - [Aula 073 - Publicando JSON com chave de partição](aulas/073.md)
 - [Aula 074 - Repetindo a entrega após uma falha](aulas/074.md)
 - [Aula 075 - Simulando uma indisponibilidade do produtor](aulas/075.md)
+- [Aula 076 - Preparando o grupo de consumidores](aulas/076.md)
