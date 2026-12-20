@@ -63,3 +63,4 @@
 - [Aula 059 - Criando a tabela de notificações](aulas/059.md)
 - [Aula 060 - Buscando a notificação por usuário](aulas/060.md)
 - [Aula 061 - Representando a espera pelo evento](aulas/061.md)
+- [Aula 062 - Validando o emissor no segundo serviço](aulas/062.md)
