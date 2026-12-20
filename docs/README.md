@@ -55,3 +55,4 @@
 - [Aula 051 - Serializando o perfil com expiração de cinco minutos](aulas/051.md)
 - [Aula 052 - Lendo o cache e invalidando depois do PATCH](aulas/052.md)
 - [Aula 053 - Mantendo o perfil disponível sem Redis](aulas/053.md)
+- [Aula 054 - Testando o ciclo do cache com Redis real](aulas/054.md)
