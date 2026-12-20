@@ -127,3 +127,4 @@
 - [Aula 120 - Conectando os serviços pelo Compose - parte 2](aulas/120.md)
 - [Aula 121 - Testando as rotas por um ponto de entrada](aulas/121.md)
 - [Aula 122 - Iniciando a aplicação completa no Ubuntu](aulas/122.md)
+- [Aula 123 - Coletando métricas das duas APIs](aulas/123.md)
