@@ -6,6 +6,10 @@
 | 2 · Microsserviços, eventos, Redis e React | 049–105 | 57 |
 | 3 · Contêineres, Kubernetes, CI/CD e observabilidade | 106–160 | 55 |
 
+## Manutenção após a entrega
+
+- Aula 161: o primeiro build na máquina do usuário encontrou uma transferência interrompida de Testcontainers. Ambos os Dockerfiles Java passaram a empacotar diretamente, com cache compartilhado de Maven e novas tentativas limitadas. O frontend também ganhou cache de npm. As suítes de testes continuam no fluxo de verificação/CI.
+
 ## Evidências da verificação final
 
 - Java 21 com PostgreSQL 16 descartável, Redis e broker Kafka KRaft reais. Passaram 7 testes unitários e 13 de integração do User Service, 1 unitário e 3 de integração do Notification Service e 3 testes de React. O build de produção do Vite passou.

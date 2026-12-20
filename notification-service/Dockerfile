@@ -1,9 +1,15 @@
+# syntax=docker/dockerfile:1
 FROM maven:3.9.11-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY pom.xml .
-RUN mvn -B -ntp dependency:go-offline
 COPY src src
-RUN mvn -B -ntp -DskipTests package
+# As duas imagens reaproveitam dependências, inclusive após uma falha de rede.
+RUN --mount=type=cache,id=registration-lab-maven,target=/root/.m2/repository,sharing=locked \
+    for attempt in 1 2 3; do \
+      mvn -B -ntp -U -Dmaven.test.skip=true package && exit 0; \
+      if [ "$attempt" -eq 3 ]; then exit 1; fi; \
+      echo "Build falhou (tentativa $attempt/3). Nova tentativa em 5s."; sleep 5; \
+    done
 
 FROM eclipse-temurin:21-jre-jammy
 # O Compose usa curl para consultar a prontidão.

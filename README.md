@@ -1,6 +1,6 @@
 # User Registration Lab
 
-**Curso prático em 3 partes · 160 aulas em commits individuais**
+**Curso prático em 3 partes · 161 aulas em commits individuais**
 
 Cadastre uma conta, entre e acompanhe a entrega de uma mensagem de boas-vindas no perfil. O laboratório usa dois serviços Java 21 com Spring Boot, uma interface React com TypeScript e dois bancos PostgreSQL. O envio é simulado, sem e-mail real.
 
@@ -123,6 +123,8 @@ Com infraestrutura já disponível, `bash scripts/dev.sh --external` pula o Comp
 
 ## Se algo falhar
 
+- Se o build reportar `Premature end of Content-Length delimited message body`, o download do Maven foi interrompido. Os Dockerfiles usam um cache persistente do BuildKit e fazem até três tentativas de empacotamento; a primeira execução ainda pode demorar. Em caso de falha, rode `bash scripts/stack.sh up` novamente. Evite limpar o cache, os volumes ou usar `--no-cache` para esse erro. Para obter a saída completa do build, use `BUILDKIT_PROGRESS=plain bash scripts/stack.sh up`.
+
 - Consulte `docker compose ps`, `docker compose logs kafka` e `tail -f .local/*.log`.
 - Se o PostgreSQL recusar a senha, confira o .env que criou o volume. Alterar a variável depois não redefine a senha armazenada.
 - Em caso de porta ocupada, confira os processos ativos. DB_PORT, NOTIFICATION_DB_PORT e REDIS_PORT no .env configuram as portas publicadas.
@@ -146,5 +148,6 @@ Com infraestrutura já disponível, `bash scripts/dev.sh --external` pula o Comp
 | 129–144 | [Kubernetes e entrega no Minikube](docs/aulas/129.md) |
 | 145–153 | [Jenkins, SonarQube e Registry](docs/aulas/145.md) |
 | 154–160 | [Verificação, concorrência e roteiros finais](docs/aulas/154.md) |
+| 161 | [Cache e recuperação do build](docs/aulas/161.md) |
 
 Liste as aulas com `git log --reverse --oneline --grep='^Aula '` e use `git show HASH` para examinar uma alteração. A aula 083 expõe uma falha reproduzível e a 092 a corrige.

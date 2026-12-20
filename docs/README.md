@@ -1,4 +1,4 @@
-# Índice das 160 aulas
+# Índice das 161 aulas
 
 [Guia de execução](../README.md) · [Arquitetura](arquitetura.md) · [Experimentos](experimentos.md)
 
@@ -169,3 +169,7 @@
 - [Aula 158 - Relacionando métricas, logs e falhas](aulas/158.md)
 - [Aula 159 - Seguindo uma requisição pela arquitetura completa](aulas/159.md)
 - [Aula 160 - Reproduzindo o laboratório e revisando as três partes](aulas/160.md)
+
+## Manutenção do laboratório
+
+- [Aula 161 - Reaproveitando dependências após falhas de download](aulas/161.md)
