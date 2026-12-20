@@ -88,3 +88,4 @@
 - [Aula 084 - Iniciando React com Vite e TypeScript](aulas/084.md)
 - [Aula 085 - Modelando os contratos do frontend](aulas/085.md)
 - [Aula 086 - Centralizando fetch e ProblemDetail](aulas/086.md)
+- [Aula 087 - Chamando duas APIs pela mesma interface](aulas/087.md)
