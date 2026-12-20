@@ -12,6 +12,10 @@ BASE = "http://127.0.0.1:" + os.getenv("SERVER_PORT", "8080") + "/api/v1"
 NOTIFICATIONS = "http://127.0.0.1:" + os.getenv("NOTIFICATION_PORT", "8081") + "/api/v1"
 
 
+if os.getenv("LAB_URL"):
+    BASE = NOTIFICATIONS = os.environ["LAB_URL"].rstrip("/") + "/api/v1"
+
+
 def call(method, path, data=None, token=None, expected=200, base=BASE):
     headers = {"Content-Type": "application/json"}
     if token:
