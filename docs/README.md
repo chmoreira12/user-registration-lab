@@ -136,3 +136,4 @@
 - [Aula 129 - Criando o laboratório no Minikube](aulas/129.md)
 - [Aula 130 - Separando a configuração em ConfigMap](aulas/130.md)
 - [Aula 131 - Criando Secrets fora do histórico](aulas/131.md)
+- [Aula 132 - Persistindo usuários em um StatefulSet](aulas/132.md)
