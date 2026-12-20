@@ -30,3 +30,4 @@
 - [Aula 028 - Coordenando credenciais e emissão do token](aulas/028.md)
 - [Aula 029 - Expondo o login e tratando credenciais inválidas](aulas/029.md)
 - [Aula 030 - Protegendo as rotas com SecurityFilterChain](aulas/030.md)
+- [Aula 031 - Liberando o frontend local com CORS](aulas/031.md)
