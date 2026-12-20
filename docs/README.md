@@ -2,3 +2,4 @@
 
 - [Aula 001 - Preparando o monorepo](aulas/001.md)
 - [Aula 002 - Configurando Java 21 e Maven](aulas/002.md)
+- [Aula 003 - Iniciando o Spring Boot](aulas/003.md)
