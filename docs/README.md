@@ -154,3 +154,4 @@
 - [Aula 147 - Medindo a cobertura do Notification Service](aulas/147.md)
 - [Aula 148 - Verificando infraestrutura antes de executar](aulas/148.md)
 - [Aula 149 - Construindo a pipeline declarativa - parte 1](aulas/149.md)
+- [Aula 150 - Construindo a pipeline declarativa - parte 2](aulas/150.md)

@@ -25,5 +25,26 @@ pipeline {
                 sh 'bash scripts/check.sh'
             }
         }
+        stage('Verificar APIs') {
+            steps {
+                sh '(cd user-service && ./mvnw -B -ntp clean verify)'
+                sh '(cd notification-service && ../user-service/mvnw -f pom.xml -B -ntp clean verify)'
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: '*-service/target/*-reports/TEST-*.xml'
+                    archiveArtifacts allowEmptyArchive: true, artifacts: '*-service/target/site/jacoco/**'
+                }
+            }
+        }
+        stage('Verificar interface') {
+            steps {
+                dir('frontend') {
+                    sh 'npm ci --no-audit --no-fund'
+                    sh 'npm test'
+                    sh 'npm run build'
+                }
+            }
+        }
     }
 }
