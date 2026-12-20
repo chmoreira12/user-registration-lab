@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: runtime
+data:
+  SPRING_PROFILES_ACTIVE: container
+  KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+  JWT_PUBLIC_KEY: file:/keys/public.pem
+  JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=60

@@ -134,3 +134,4 @@
 - [Aula 127 - Medindo latência de leitura com k6](aulas/127.md)
 - [Aula 128 - Preservando a origem no proxy HTTP](aulas/128.md)
 - [Aula 129 - Criando o laboratório no Minikube](aulas/129.md)
+- [Aula 130 - Separando a configuração em ConfigMap](aulas/130.md)
