@@ -10,3 +10,4 @@
 - [Aula 008 - Criando a tabela de usuários](aulas/008.md)
 - [Aula 009 - Mapeando a entidade User](aulas/009.md)
 - [Aula 010 - Buscando usuários por e-mail](aulas/010.md)
+- [Aula 011 - Validando os dados de cadastro](aulas/011.md)
