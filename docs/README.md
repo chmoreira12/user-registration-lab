@@ -139,3 +139,4 @@
 - [Aula 132 - Persistindo usuários em um StatefulSet](aulas/132.md)
 - [Aula 133 - Isolando a persistência das notificações](aulas/133.md)
 - [Aula 134 - Executando o cache como Deployment](aulas/134.md)
+- [Aula 135 - Mantendo o log Kafka em volume persistente](aulas/135.md)
