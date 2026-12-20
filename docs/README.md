@@ -158,3 +158,4 @@
 - [Aula 151 - Aguardando a decisão de qualidade no SonarQube](aulas/151.md)
 - [Aula 152 - Publicando as imagens no registro local](aulas/152.md)
 - [Aula 153 - Concluindo a entrega com smoke test](aulas/153.md)
+- [Aula 154 - Garantindo a ferramenta usada pelo healthcheck](aulas/154.md)
