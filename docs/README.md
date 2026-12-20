@@ -18,3 +18,4 @@
 - [Aula 016 - Normalizando o e-mail e verificando o limite do BCrypt](aulas/016.md)
 - [Aula 017 - Persistindo o cadastro em uma transação](aulas/017.md)
 - [Aula 018 - Consultando o perfil por identificador](aulas/018.md)
+- [Aula 019 - Alterando o nome com dirty checking](aulas/019.md)

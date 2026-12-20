@@ -41,4 +41,12 @@ public class UserService {
     private User find(Long id) {
         return users.findById(id).orElseThrow(UserNotFoundException::new);
     }
+
+    @Transactional
+    public UserResponse rename(Long id, String name) {
+        User user = find(id);
+        user.rename(name.strip());
+        // O Hibernate detecta a mudança na entidade gerenciada ao concluir a transação.
+        return UserMapper.toResponse(user);
+    }
 }
