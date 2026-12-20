@@ -15,3 +15,4 @@
 - [Aula 013 - Expondo somente os campos do perfil](aulas/013.md)
 - [Aula 014 - Configurando BCrypt](aulas/014.md)
 - [Aula 015 - Representando erros de negócio](aulas/015.md)
+- [Aula 016 - Normalizando o e-mail e verificando o limite do BCrypt](aulas/016.md)
