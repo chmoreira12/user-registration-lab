@@ -50,6 +50,7 @@
 - [Aula 048 - Reproduzindo a Parte 1 na máquina local](aulas/048.md)
 
 ## Parte 2 · Serviços e interface
+
 - [Aula 049 - Subindo o Redis para dados temporários](aulas/049.md)
 - [Aula 050 - Conectando Spring Data Redis](aulas/050.md)
 - [Aula 051 - Serializando o perfil com expiração de cinco minutos](aulas/051.md)
@@ -106,3 +107,4 @@
 - [Aula 102 - Preparando a execução local - parte 2](aulas/102.md)
 - [Aula 103 - Persistindo os logs de eventos do broker](aulas/103.md)
 - [Aula 104 - Investigando cache, falhas e recuperação](aulas/104.md)
+- [Aula 105 - Reproduzindo o laboratório completo](aulas/105.md)

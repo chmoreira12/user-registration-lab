@@ -1,19 +1,21 @@
-# Progresso
+# Progresso do laboratório
 
-## Parte 1 concluída · Aulas 001 a 048
+| Etapa | Aulas | Situação |
+| --- | --- | --- |
+| Parte 1 | 001–048 | API de usuários, Spring Security, JWT, JPA, Flyway, Swagger e testes |
+| Parte 2 | 049–105 | Redis, notificações, Kafka, Transactional Outbox, React e execução local |
+| Parte 3 | A partir da 106 | Planejada para Dockerfiles das aplicações, Kubernetes, Jenkins, observabilidade e carga |
 
-O User Service expõe cadastro, login, leitura e edição do próprio perfil. O contrato está no Swagger. O [guia de execução](README.md) e o [índice das aulas](docs/README.md) acompanham o código.
+## Verificações da Parte 2
 
-- Java 21, Spring Boot 3.5.16 e Maven Wrapper 3.9.11.
-- PostgreSQL 16 com migration Flyway V1 e Hibernate em modo validate.
-- Perfil local em loopback. JWT com ID no subject e chaves efêmeras para instância única.
-- Verificação realizada com PostgreSQL 16.14 descartável via PG_TEST_URL, 6 testes unitários e 10 de integração aprovados. JaCoCo registrou 128 de 136 linhas cobertas.
-- A API respondeu ao teste HTTP de cadastro, login, leitura, edição e releitura. O ambiente de validação não tinha Docker. A inicialização pelo Compose e pelo Testcontainers ficou sem execução.
+- User Service com 7 testes unitários e 11 de integração aprovados.
+- Notification Service com 1 teste unitário e 3 de integração aprovados, incluindo entrega de JSON inválido na DLT.
+- React com 3 testes aprovados e build de produção concluído.
+- Cadastro, login, notificação, edição e saída exercitados no Chromium. Teste HTTP repetido com Redis desligado.
+- Script dev executado em modo --external com PostgreSQL 16, Redis 8 e Kafka 3.9.2 em KRaft. O Compose foi validado com config. O ambiente não disponibilizou o daemon Docker para iniciar as imagens declaradas ou executar o provisionamento automático do Testcontainers.
 
-## Parte 2 planejada · A partir da aula 049
+## Decisões e limites
 
-Começar pelo Redis e pela invalidação do perfil após PATCH. Depois adicionar Notification Service, Kafka, tratamento de falhas e React. Antes de validar tokens em outro serviço, preparar distribuição da chave pública e persistência segura da chave privada.
+O laboratório usa um broker e um publicador. A entrega admite reprocessamento. A notificação é um registro persistido com envio simulado. Uma invalidação perdida durante indisponibilidade do cache pode manter dados antigos até o TTL. O login no React é mantido em memória. A Parte 3 deverá substituir caminhos locais de chaves por montagens adequadas aos contêineres.
 
-## Parte 3 planejada
-
-Conteinerizar aplicações, configurar Kubernetes e Jenkins e acrescentar observabilidade e experimentos de carga.
+[Guia de execução](README.md) · [Aulas](docs/README.md) · [Experimentos](docs/experimentos.md)
