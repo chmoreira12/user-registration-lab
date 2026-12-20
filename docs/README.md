@@ -155,3 +155,4 @@
 - [Aula 148 - Verificando infraestrutura antes de executar](aulas/148.md)
 - [Aula 149 - Construindo a pipeline declarativa - parte 1](aulas/149.md)
 - [Aula 150 - Construindo a pipeline declarativa - parte 2](aulas/150.md)
+- [Aula 151 - Aguardando a decisão de qualidade no SonarQube](aulas/151.md)

@@ -46,5 +46,13 @@ pipeline {
                 }
             }
         }
+        stage('SonarQube') {
+            when { expression { params.SONAR } }
+            steps {
+                withCredentials([string(credentialsId: 'sonar-lab', variable: 'SONAR_TOKEN')]) {
+                    sh 'bash scripts/sonar.sh'
+                }
+            }
+        }
     }
 }
