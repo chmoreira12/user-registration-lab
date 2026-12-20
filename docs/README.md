@@ -130,3 +130,4 @@
 - [Aula 123 - Coletando métricas das duas APIs](aulas/123.md)
 - [Aula 124 - Sinalizando a falta de coleta](aulas/124.md)
 - [Aula 125 - Configurando o Grafana sob demanda](aulas/125.md)
+- [Aula 126 - Construindo um painel com seis gráficos](aulas/126.md)
