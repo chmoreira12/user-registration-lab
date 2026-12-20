@@ -4,6 +4,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
+import java.util.List;
+import java.util.Map;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.common.serialization.StringDeserializer;
+import org.springframework.beans.factory.annotation.Value;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -67,5 +72,22 @@ class NotificationIT {
         notifications.welcome(event);
         notifications.failed(event);
         assertEquals(processed, notifications.current(id));
+    }
+
+    @Test
+    void quarantinesInvalidJson(@Value("${spring.kafka.bootstrap-servers}") String broker) throws Exception {
+        var settings = Map.<String, Object>of("bootstrap.servers", broker, "auto.offset.reset", "earliest",
+                "group.id", "dlt-test-" + UUID.randomUUID());
+        try (var reader = new KafkaConsumer<>(settings, new StringDeserializer(), new StringDeserializer())) {
+            reader.subscribe(List.of("user.registered.DLT"));
+            String invalid = "invalid-" + UUID.randomUUID();
+            kafka.send("user.registered", invalid).get(10, TimeUnit.SECONDS);
+            await().pollInSameThread().atMost(Duration.ofSeconds(30)).until(() -> {
+                for (var record : reader.poll(Duration.ofMillis(500))) {
+                    if (invalid.equals(record.value())) return true;
+                }
+                return false;
+            });
+        }
     }
 }
