@@ -101,3 +101,4 @@
 - [Aula 097 - Adaptando a interface a telas menores](aulas/097.md)
 - [Aula 098 - Testando o formulário com Vitest](aulas/098.md)
 - [Aula 099 - Verificando a sessão e a edição pela interface](aulas/099.md)
+- [Aula 100 - Conferindo a entrega entre as duas APIs](aulas/100.md)
