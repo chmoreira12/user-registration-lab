@@ -1,4 +1,5 @@
 spring:
+  cache.type: none
   datasource:
     url: ${PG_TEST_URL:jdbc:tc:postgresql:16-alpine:///user_test}
     username: ${PG_TEST_USER:postgres}

@@ -51,3 +51,4 @@
 
 ## Parte 2 · Serviços e interface
 - [Aula 049 - Subindo o Redis para dados temporários](aulas/049.md)
+- [Aula 050 - Conectando Spring Data Redis](aulas/050.md)
