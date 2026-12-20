@@ -119,3 +119,4 @@
 - [Aula 112 - Testando as sondas e a correlação persistida](aulas/112.md)
 - [Aula 113 - Reduzindo o contexto de build](aulas/113.md)
 - [Aula 114 - Empacotando o User Service em dois estágios](aulas/114.md)
+- [Aula 115 - Empacotando o consumidor de notificações](aulas/115.md)
