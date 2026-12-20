@@ -86,3 +86,4 @@
 - [Aula 082 - Verificando recuperação e idempotência](aulas/082.md)
 - [Aula 083 - Confirmando a entrega na DLT](aulas/083.md)
 - [Aula 084 - Iniciando React com Vite e TypeScript](aulas/084.md)
+- [Aula 085 - Modelando os contratos do frontend](aulas/085.md)
