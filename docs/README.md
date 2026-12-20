@@ -21,3 +21,4 @@
 - [Aula 019 - Alterando o nome com dirty checking](aulas/019.md)
 - [Aula 020 - Padronizando erros com ProblemDetail](aulas/020.md)
 - [Aula 021 - Tratando cadastros simultâneos](aulas/021.md)
+- [Aula 022 - Criando o endpoint de cadastro](aulas/022.md)
