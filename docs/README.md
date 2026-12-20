@@ -160,3 +160,4 @@
 - [Aula 153 - Concluindo a entrega com smoke test](aulas/153.md)
 - [Aula 154 - Garantindo a ferramenta usada pelo healthcheck](aulas/154.md)
 - [Aula 155 - Disputando o mesmo e-mail em duas requisições](aulas/155.md)
+- [Aula 156 - Ensaiando escala, atualização e rollback](aulas/156.md)
