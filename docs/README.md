@@ -99,3 +99,4 @@
 - [Aula 095 - Acompanhando a notificação assíncrona](aulas/095.md)
 - [Aula 096 - Compondo as telas com um layout compartilhado](aulas/096.md)
 - [Aula 097 - Adaptando a interface a telas menores](aulas/097.md)
+- [Aula 098 - Testando o formulário com Vitest](aulas/098.md)
