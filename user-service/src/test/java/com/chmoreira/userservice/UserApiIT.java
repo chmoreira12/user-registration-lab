@@ -67,4 +67,41 @@ class UserApiIT {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
     }
+
+    private String createAndLogin(String email) throws Exception {
+        mvc.perform(post(REGISTER).contentType(MediaType.APPLICATION_JSON).content(registration(email)))
+                .andExpect(status().isCreated());
+        String body = json.writeValueAsString(Map.of("email", email, "password", PASSWORD));
+        var response = mvc.perform(post(LOGIN).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.tokenType").value("Bearer"))
+                .andExpect(jsonPath("$.expiresIn").value(900))
+                .andReturn().getResponse();
+        return "Bearer " + json.readTree(response.getContentAsString()).get("accessToken").asText();
+    }
+
+    @Test
+    void readsProfileWithSignedToken() throws Exception {
+        String email = email();
+        String bearer = createAndLogin(email);
+        mvc.perform(get(ME).header("Authorization", bearer))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value(email));
+    }
+
+    @Test
+    void rejectsWrongPassword() throws Exception {
+        String email = email();
+        createAndLogin(email);
+        String body = json.writeValueAsString(Map.of("email", email, "password", "senha-errada"));
+        mvc.perform(post(LOGIN).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void requiresValidToken() throws Exception {
+        mvc.perform(get(ME)).andExpect(status().isUnauthorized());
+        mvc.perform(get(ME).header("Authorization", "Bearer invalid"))
+                .andExpect(status().isUnauthorized());
+    }
 }

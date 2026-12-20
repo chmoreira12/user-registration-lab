@@ -42,3 +42,4 @@
 - [Aula 040 - Verificando erros e alterações de perfil](aulas/040.md)
 - [Aula 041 - Integrando PostgreSQL com Testcontainers](aulas/041.md)
 - [Aula 042 - Validando cadastro e persistência com MockMvc](aulas/042.md)
+- [Aula 043 - Testando login e validação do JWT](aulas/043.md)
