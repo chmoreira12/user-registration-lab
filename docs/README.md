@@ -76,3 +76,4 @@
 - [Aula 072 - Selecionando um lote de eventos pendentes](aulas/072.md)
 - [Aula 073 - Publicando JSON com chave de partição](aulas/073.md)
 - [Aula 074 - Repetindo a entrega após uma falha](aulas/074.md)
+- [Aula 075 - Simulando uma indisponibilidade do produtor](aulas/075.md)
