@@ -80,3 +80,4 @@
 - [Aula 076 - Preparando o grupo de consumidores](aulas/076.md)
 - [Aula 077 - Evitando duplicidade com ON CONFLICT](aulas/077.md)
 - [Aula 078 - Simulando o envio de boas-vindas](aulas/078.md)
+- [Aula 079 - Consumindo o evento com KafkaListener](aulas/079.md)
