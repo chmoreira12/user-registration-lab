@@ -4,6 +4,7 @@ import com.chmoreira.userservice.dto.RegisterRequest;
 import com.chmoreira.userservice.dto.UserResponse;
 import com.chmoreira.userservice.entity.User;
 import com.chmoreira.userservice.exception.DuplicateEmailException;
+import com.chmoreira.userservice.exception.UserNotFoundException;
 import com.chmoreira.userservice.mapper.UserMapper;
 import com.chmoreira.userservice.repository.UserRepository;
 import com.chmoreira.userservice.security.Credentials;
@@ -30,5 +31,14 @@ public class UserService {
         }
         User user = new User(request.name().strip(), email, encoder.encode(request.password()));
         return UserMapper.toResponse(users.saveAndFlush(user));
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponse profile(Long id) {
+        return UserMapper.toResponse(find(id));
+    }
+
+    private User find(Long id) {
+        return users.findById(id).orElseThrow(UserNotFoundException::new);
     }
 }
