@@ -60,3 +60,4 @@
 - [Aula 056 - Mantendo os tokens válidos após reiniciar](aulas/056.md)
 - [Aula 057 - Separando o banco de notificações](aulas/057.md)
 - [Aula 058 - Iniciando o Notification Service](aulas/058.md)
+- [Aula 059 - Criando a tabela de notificações](aulas/059.md)
