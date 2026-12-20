@@ -113,3 +113,4 @@
 - [Aula 106 - Distinguindo vida e prontidão com Actuator](aulas/106.md)
 - [Aula 107 - Expondo métricas com Micrometer](aulas/107.md)
 - [Aula 108 - Rastreando requisições com Correlation ID](aulas/108.md)
+- [Aula 109 - Transportando o identificador na outbox - parte 1](aulas/109.md)
