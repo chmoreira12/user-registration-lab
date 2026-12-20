@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
 @Configuration
+@org.springframework.scheduling.annotation.EnableScheduling
 @ConditionalOnProperty(name = "lab.messaging", matchIfMissing = true)
 public class RegistrationTopic {
     @Bean

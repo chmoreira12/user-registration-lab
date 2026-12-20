@@ -75,3 +75,4 @@
 - [Aula 071 - Criando a Transactional Outbox - parte 2](aulas/071.md)
 - [Aula 072 - Selecionando um lote de eventos pendentes](aulas/072.md)
 - [Aula 073 - Publicando JSON com chave de partição](aulas/073.md)
+- [Aula 074 - Repetindo a entrega após uma falha](aulas/074.md)
