@@ -1,6 +1,8 @@
 package com.chmoreira.userservice.exception;
 
 import com.chmoreira.userservice.security.Credentials.PasswordTooLongException;
+import org.hibernate.exception.ConstraintViolationException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -28,5 +30,14 @@ public class ApiExceptionHandler {
     @ExceptionHandler(DuplicateEmailException.class)
     ProblemDetail duplicate(DuplicateEmailException error) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, error.getMessage());
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ProblemDetail concurrentRegistration(DataIntegrityViolationException error) {
+        if (error.getCause() instanceof ConstraintViolationException violation
+                && "uk_users_email".equals(violation.getConstraintName())) {
+            return duplicate(new DuplicateEmailException());
+        }
+        throw error;
     }
 }
