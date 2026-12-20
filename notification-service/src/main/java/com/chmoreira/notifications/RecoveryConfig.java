@@ -1,5 +1,6 @@
 package com.chmoreira.notifications;
 
+import org.apache.kafka.common.TopicPartition;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,7 +14,8 @@ public class RecoveryConfig {
     @Bean
     DefaultErrorHandler retry(KafkaTemplate<String, String> template, RegistrationListener listener,
                               NotificationService notifications) {
-        var dlt = new DeadLetterPublishingRecoverer(template);
+        var dlt = new DeadLetterPublishingRecoverer(template,
+                (record, error) -> new TopicPartition("user.registered.DLT", record.partition()));
         dlt.setFailIfSendResultIsError(true);
         var handler = new DefaultErrorHandler((record, failure) -> {
             dlt.accept(record, failure);
