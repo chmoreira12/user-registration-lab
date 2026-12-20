@@ -1,4 +1,8 @@
-# Parte 1 · User Service
+# Índice das 160 aulas
+
+[Guia de execução](../README.md) · [Arquitetura](arquitetura.md) · [Experimentos](experimentos.md)
+
+## Parte 1 · User Service
 
 - [Aula 001 - Preparando o monorepo](aulas/001.md)
 - [Aula 002 - Configurando Java 21 e Maven](aulas/002.md)
@@ -164,3 +168,4 @@
 - [Aula 157 - Configurando um agente Jenkins no Ubuntu](aulas/157.md)
 - [Aula 158 - Relacionando métricas, logs e falhas](aulas/158.md)
 - [Aula 159 - Seguindo uma requisição pela arquitetura completa](aulas/159.md)
+- [Aula 160 - Reproduzindo o laboratório e revisando as três partes](aulas/160.md)

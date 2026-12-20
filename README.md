@@ -1,12 +1,43 @@
 # User Registration Lab
 
-**Parte 2 de 3 · 105 aulas em commits individuais**
+**Curso prático em 3 partes · 160 aulas em commits individuais**
 
 Cadastre uma conta, entre e acompanhe a entrega de uma mensagem de boas-vindas no perfil. O laboratório usa dois serviços Java 21 com Spring Boot, uma interface React com TypeScript e dois bancos PostgreSQL. O envio é simulado, sem e-mail real.
 
 [Índice das aulas](docs/README.md) · [Experimentos](docs/experimentos.md) · [Progresso](PROGRESS.md) · [Versão da Parte 1](https://github.com/chmoreira12/user-registration-lab/tree/71ae2e570e5cbdf355642851db36af4eeaaf12ee)
 
-## Rodar no Ubuntu
+## Início rápido no Ubuntu com Docker
+
+Requer Git, Bash, OpenSSL e Docker Engine com Compose v2 compatível com `--wait`. Para o smoke, use Python 3. O build de Java e React acontece nas imagens. Na primeira execução, reserve tempo para baixar as dependências.
+
+```bash
+git clone https://github.com/chmoreira12/user-registration-lab.git
+cd user-registration-lab
+bash scripts/stack.sh up
+```
+
+Se já tem uma cópia, entre na raiz, pare os processos de desenvolvimento anteriores, atualize a main com `git pull --ff-only` e use `bash scripts/stack.sh up`. Preserve .env e .local. Os bancos do Compose são reaproveitados e o Flyway aplica a V3. Evite executar simultaneamente a pilha completa e o modo Vite.
+
+Abra **[Registro no navegador](http://127.0.0.1:8088)**. Crie uma conta fictícia, entre e acompanhe o cartão de boas-vindas. Para confirmar as cinco operações automaticamente, execute `bash scripts/stack.sh smoke`.
+
+| Objetivo | Comando na raiz |
+| --- | --- |
+| Ver os contêineres | `bash scripts/stack.sh ps` |
+| Acompanhar as APIs | `bash scripts/stack.sh logs user-service notification-service` |
+| Ativar Prometheus e Grafana | `bash scripts/stack.sh monitor` |
+| Parar mantendo os dados | `bash scripts/stack.sh down` |
+
+### Roteiros de estudo
+
+- [Arquitetura e diagramas](docs/arquitetura.md)
+- [Guia de monitoramento e testes de carga](docs/observabilidade.md)
+- [Minikube, HPA, Ingress e rollback](docs/kubernetes.md)
+- [Jenkins, SonarQube e Registry local](docs/jenkins.md)
+- [Versão da Parte 2](https://github.com/chmoreira12/user-registration-lab/tree/5a5cefd70f3fa11b4bcecb2e5f825254c49b28be)
+
+Esses módulos adicionais são opcionais. Para ler e executar o código na IDE, use o modo de desenvolvimento abaixo. As portas 5173, 8080 e 8081 e os dois Swagger desse modo ficam disponíveis diretamente no host.
+
+## Modo de desenvolvimento no Ubuntu
 
 Instale Git, JDK 21, Node.js 22.12+ ou 24 com npm, Docker com Compose v2 que aceite `--wait`, OpenSSL e curl. Confira `docker info` sem sudo. O Wrapper baixa o Maven. A primeira execução precisa de internet.
 
@@ -51,7 +82,7 @@ A ordem entre login e consumo pode variar. O publicador consulta lotes a cada do
 | Componente | Endereço local | Operações |
 | --- | --- | --- |
 | React | [5173](http://127.0.0.1:5173) | Cadastro, login e perfil |
-| User Service | [Swagger 8080](http://127.0.0.1:8080/swagger-ui/index.html) | POST /api/v1/auth/register e /login sob o mesmo prefixo, GET e PATCH /api/v1/users/me |
+| User Service | [Swagger 8080](http://127.0.0.1:8080/swagger-ui/index.html) | POST /api/v1/auth/register e POST /api/v1/auth/login, GET e PATCH /api/v1/users/me |
 | Notification Service | [Swagger 8081](http://127.0.0.1:8081/swagger-ui/index.html) | GET /api/v1/notifications/me |
 | PostgreSQL | 5432 e 5433 | user_db e notification_db |
 | Redis | 6379 | profiles::ID por até 5 minutos |
@@ -109,5 +140,11 @@ Com infraestrutura já disponível, `bash scripts/dev.sh --external` pula o Comp
 | 092 | [Diagnóstico da DLT](docs/aulas/092.md) |
 | 093–099 | [Perfil, acompanhamento e Vitest](docs/aulas/093.md) |
 | 100–105 | [Execução e experimentos](docs/aulas/100.md) |
+| 106–112 | [Actuator, Micrometer e rastreamento](docs/aulas/106.md) |
+| 113–122 | [Dockerfiles, Nginx e Compose](docs/aulas/113.md) |
+| 123–128 | [Prometheus, Grafana, k6 e diagnóstico do proxy](docs/aulas/123.md) |
+| 129–144 | [Kubernetes e entrega no Minikube](docs/aulas/129.md) |
+| 145–153 | [Jenkins, SonarQube e Registry](docs/aulas/145.md) |
+| 154–160 | [Verificação, concorrência e roteiros finais](docs/aulas/154.md) |
 
 Liste as aulas com `git log --reverse --oneline --grep='^Aula '` e use `git show HASH` para examinar uma alteração. A aula 083 expõe uma falha reproduzível e a 092 a corrige.

@@ -1,21 +1,21 @@
-# Progresso do laboratório
+# Entrega das três partes
 
-| Etapa | Aulas | Situação |
+| Etapa | Aulas | Commits didáticos |
 | --- | --- | --- |
-| Parte 1 | 001–048 | API de usuários, Spring Security, JWT, JPA, Flyway, Swagger e testes |
-| Parte 2 | 049–105 | Redis, notificações, Kafka, Transactional Outbox, React e execução local |
-| Parte 3 | A partir da 106 | Planejada para Dockerfiles das aplicações, Kubernetes, Jenkins, observabilidade e carga |
+| 1 · Backend, persistência, segurança e testes | 001–048 | 48 |
+| 2 · Microsserviços, eventos, Redis e React | 049–105 | 57 |
+| 3 · Contêineres, Kubernetes, CI/CD e observabilidade | 106–160 | 55 |
 
-## Verificações da Parte 2
+## Evidências da verificação final
 
-- User Service com 7 testes unitários e 11 de integração aprovados.
-- Notification Service com 1 teste unitário e 3 de integração aprovados, incluindo entrega de JSON inválido na DLT.
-- React com 3 testes aprovados e build de produção concluído.
-- Cadastro, login, notificação, edição e saída exercitados no Chromium. Teste HTTP repetido com Redis desligado.
-- Script dev executado em modo --external com PostgreSQL 16, Redis 8 e Kafka 3.9.2 em KRaft. O Compose foi validado com config. O ambiente não disponibilizou o daemon Docker para iniciar as imagens declaradas ou executar o provisionamento automático do Testcontainers.
+- Java 21 com PostgreSQL 16 descartável, Redis e broker Kafka KRaft reais. Passaram 7 testes unitários e 13 de integração do User Service, 1 unitário e 3 de integração do Notification Service e 3 testes de React. O build de produção do Vite passou.
+- O teste HTTP pelo Nginx confirmou cadastro, login, consulta, alteração e processamento da notificação. O teste com Chromium confirmou o fluxo da interface até a saída. O proxy rodou com endereços de loopback e diretório estático local em lugar dos caminhos da imagem.
+- Prometheus coletou os dois serviços. As seis consultas do dashboard foram aceitas. promtool verificou a configuração e a regra de alerta.
+- k6 com 3 usuários virtuais durante 30 segundos, 179 requisições HTTP contando preparação, nenhuma falha e p95 de 20,18 ms nas 177 leituras de perfil. O ensaio separado de concorrência retornou um 201 e um 409 para duas tentativas de criar a mesma conta. Os números descrevem apenas esta execução local.
+- Compose verificou as configurações. Hadolint analisou os quatro Dockerfiles. Kustomize renderizou a pilha e kubeconform validou 18 recursos contra os esquemas do Kubernetes 1.33. O Jenkinsfile compilou como Groovy.
 
-## Decisões e limites
+## Limites de verificação
 
-O laboratório usa um broker e um publicador. A entrega admite reprocessamento. A notificação é um registro persistido com envio simulado. Uma invalidação perdida durante indisponibilidade do cache pode manter dados antigos até o TTL. O login no React é mantido em memória. A Parte 3 deverá substituir caminhos locais de chaves por montagens adequadas aos contêineres.
+O ambiente de desenvolvimento não tinha daemon Docker. Os testes de integração usaram instâncias de teste externas em vez do provisionamento automático pelo Testcontainers. Não foram executados os builds de imagens, a inicialização real pelo Compose, o cluster Minikube, a pipeline dentro do Jenkins, o envio ao Registry, o Quality Gate no SonarQube ou a interface do Grafana. Validação de arquivos e compilação Groovy não substituem esses testes operacionais.
 
-[Guia de execução](README.md) · [Aulas](docs/README.md) · [Experimentos](docs/experimentos.md)
+[Execução](README.md) · [Índice](docs/README.md) · [Arquitetura](docs/arquitetura.md)
