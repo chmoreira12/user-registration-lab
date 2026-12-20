@@ -71,3 +71,4 @@
 - [Aula 067 - Inspecionando o Kafka pela interface opcional](aulas/067.md)
 - [Aula 068 - Criando o tópico de cadastros](aulas/068.md)
 - [Aula 069 - Definindo o contrato do evento de cadastro](aulas/069.md)
+- [Aula 070 - Criando a Transactional Outbox - parte 1](aulas/070.md)
