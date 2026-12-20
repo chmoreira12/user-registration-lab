@@ -67,3 +67,4 @@
 - [Aula 063 - Consultando o resultado da própria conta](aulas/063.md)
 - [Aula 064 - Documentando a consulta de notificações](aulas/064.md)
 - [Aula 065 - Testando a consulta antes da entrega](aulas/065.md)
+- [Aula 066 - Subindo um broker Kafka com KRaft](aulas/066.md)
