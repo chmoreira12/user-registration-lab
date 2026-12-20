@@ -121,3 +121,4 @@
 - [Aula 114 - Empacotando o User Service em dois estágios](aulas/114.md)
 - [Aula 115 - Empacotando o consumidor de notificações](aulas/115.md)
 - [Aula 116 - Servindo as rotas do React com Nginx](aulas/116.md)
+- [Aula 117 - Roteando as duas APIs pelo mesmo endereço](aulas/117.md)
