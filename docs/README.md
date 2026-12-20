@@ -65,3 +65,4 @@
 - [Aula 061 - Representando a espera pelo evento](aulas/061.md)
 - [Aula 062 - Validando o emissor no segundo serviço](aulas/062.md)
 - [Aula 063 - Consultando o resultado da própria conta](aulas/063.md)
+- [Aula 064 - Documentando a consulta de notificações](aulas/064.md)
