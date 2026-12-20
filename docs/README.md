@@ -45,3 +45,4 @@
 - [Aula 043 - Testando login e validação do JWT](aulas/043.md)
 - [Aula 044 - Verificando isolamento entre dois perfis](aulas/044.md)
 - [Aula 045 - Verificando OpenAPI e CORS](aulas/045.md)
+- [Aula 046 - Medindo a cobertura com JaCoCo](aulas/046.md)
