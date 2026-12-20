@@ -145,3 +145,4 @@
 - [Aula 138 - Publicando o proxy e o React](aulas/138.md)
 - [Aula 139 - Agrupando os manifestos com Kustomize](aulas/139.md)
 - [Aula 140 - Oferecendo entrada opcional por domínio](aulas/140.md)
+- [Aula 141 - Limitando o HPA às três partições](aulas/141.md)
