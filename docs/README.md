@@ -138,3 +138,4 @@
 - [Aula 131 - Criando Secrets fora do histórico](aulas/131.md)
 - [Aula 132 - Persistindo usuários em um StatefulSet](aulas/132.md)
 - [Aula 133 - Isolando a persistência das notificações](aulas/133.md)
+- [Aula 134 - Executando o cache como Deployment](aulas/134.md)
