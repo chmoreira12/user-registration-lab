@@ -81,3 +81,4 @@
 - [Aula 077 - Evitando duplicidade com ON CONFLICT](aulas/077.md)
 - [Aula 078 - Simulando o envio de boas-vindas](aulas/078.md)
 - [Aula 079 - Consumindo o evento com KafkaListener](aulas/079.md)
+- [Aula 080 - Aplicando retry, backoff e Dead Letter Topic](aulas/080.md)
