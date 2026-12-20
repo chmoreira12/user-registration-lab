@@ -137,3 +137,4 @@
 - [Aula 130 - Separando a configuração em ConfigMap](aulas/130.md)
 - [Aula 131 - Criando Secrets fora do histórico](aulas/131.md)
 - [Aula 132 - Persistindo usuários em um StatefulSet](aulas/132.md)
+- [Aula 133 - Isolando a persistência das notificações](aulas/133.md)
