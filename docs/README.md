@@ -35,3 +35,4 @@
 - [Aula 033 - Atualizando o perfil com PATCH](aulas/033.md)
 - [Aula 034 - Fixando o Maven com o Wrapper](aulas/034.md)
 - [Aula 035 - Habilitando OpenAPI e Swagger UI](aulas/035.md)
+- [Aula 036 - Documentando operações e respostas HTTP](aulas/036.md)
