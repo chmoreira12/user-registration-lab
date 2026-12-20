@@ -8,3 +8,4 @@
 - [Aula 006 - Conectando JPA ao PostgreSQL](aulas/006.md)
 - [Aula 007 - Separando migrations do mapeamento JPA](aulas/007.md)
 - [Aula 008 - Criando a tabela de usuários](aulas/008.md)
+- [Aula 009 - Mapeando a entidade User](aulas/009.md)
