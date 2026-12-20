@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { Profile } from './Profile'
 import { Login } from './Login'
 import { Register } from './Register'
 import type { Session } from './types'
@@ -17,7 +18,7 @@ export function App() {
   return <Routes>
     <Route path="/entrar" element={session ? home : <Login onLogin={setSession} />} />
     <Route path="/cadastro" element={session ? home : <Register />} />
-    <Route path="/perfil" element={session ? <button onClick={logout}>Sair</button> : home} />
+    <Route path="/perfil" element={session ? <Profile token={session.accessToken} logout={logout} /> : home} />
     <Route path="*" element={home} />
   </Routes>
 }

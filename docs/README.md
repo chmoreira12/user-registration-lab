@@ -94,3 +94,4 @@
 - [Aula 090 - Enviando as credenciais de login](aulas/090.md)
 - [Aula 091 - Protegendo rotas e limitando a sessão](aulas/091.md)
 - [Aula 092 - Corrigindo o destino da DLT com um teste de integração](aulas/092.md)
+- [Aula 093 - Carregando o perfil autenticado](aulas/093.md)
