@@ -105,3 +105,4 @@
 - [Aula 101 - Preparando a execução local - parte 1](aulas/101.md)
 - [Aula 102 - Preparando a execução local - parte 2](aulas/102.md)
 - [Aula 103 - Persistindo os logs de eventos do broker](aulas/103.md)
+- [Aula 104 - Investigando cache, falhas e recuperação](aulas/104.md)
