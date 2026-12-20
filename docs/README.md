@@ -4,3 +4,4 @@
 - [Aula 002 - Configurando Java 21 e Maven](aulas/002.md)
 - [Aula 003 - Iniciando o Spring Boot](aulas/003.md)
 - [Aula 004 - Separando o perfil local](aulas/004.md)
+- [Aula 005 - Subindo o PostgreSQL com Docker Compose](aulas/005.md)
