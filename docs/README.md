@@ -28,3 +28,4 @@
 - [Aula 026 - Configurando assinatura JWT - parte 2](aulas/026.md)
 - [Aula 027 - Emitindo um token de acesso](aulas/027.md)
 - [Aula 028 - Coordenando credenciais e emissão do token](aulas/028.md)
+- [Aula 029 - Expondo o login e tratando credenciais inválidas](aulas/029.md)

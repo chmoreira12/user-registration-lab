@@ -4,6 +4,7 @@ import com.chmoreira.userservice.security.Credentials.PasswordTooLongException;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -39,5 +40,10 @@ public class ApiExceptionHandler {
             return duplicate(new DuplicateEmailException());
         }
         throw error;
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    ProblemDetail unauthorized() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Credenciais inválidas.");
     }
 }
