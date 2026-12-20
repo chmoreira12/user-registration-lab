@@ -19,6 +19,7 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
     @Mock UserRepository users;
+    @Mock com.chmoreira.userservice.messaging.RegistrationOutbox outbox;
     @Mock PasswordEncoder encoder;
     @InjectMocks UserService service;
 
@@ -33,6 +34,7 @@ class UserServiceTest {
 
         var stored = ArgumentCaptor.forClass(User.class);
         verify(users).saveAndFlush(stored.capture());
+        verify(outbox).enqueue(stored.getValue());
         assertEquals("hash", stored.getValue().getPasswordHash());
         assertEquals("ana@example.com", response.email());
         assertEquals("Ana", response.name());

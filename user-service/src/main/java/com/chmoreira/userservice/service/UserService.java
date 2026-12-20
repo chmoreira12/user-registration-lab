@@ -3,6 +3,7 @@ package com.chmoreira.userservice.service;
 import com.chmoreira.userservice.dto.RegisterRequest;
 import com.chmoreira.userservice.dto.UserResponse;
 import com.chmoreira.userservice.entity.User;
+import com.chmoreira.userservice.messaging.RegistrationOutbox;
 import com.chmoreira.userservice.exception.DuplicateEmailException;
 import com.chmoreira.userservice.exception.UserNotFoundException;
 import com.chmoreira.userservice.mapper.UserMapper;
@@ -19,7 +20,10 @@ public class UserService {
     private final UserRepository users;
     private final PasswordEncoder encoder;
 
-    public UserService(UserRepository users, PasswordEncoder encoder) {
+    private final RegistrationOutbox outbox;
+
+    public UserService(UserRepository users, PasswordEncoder encoder, RegistrationOutbox outbox) {
+        this.outbox = outbox;
         this.users = users;
         this.encoder = encoder;
     }
@@ -32,7 +36,9 @@ public class UserService {
             throw new DuplicateEmailException();
         }
         User user = new User(request.name().strip(), email, encoder.encode(request.password()));
-        return UserMapper.toResponse(users.saveAndFlush(user));
+        User saved = users.saveAndFlush(user);
+        outbox.enqueue(saved);
+        return UserMapper.toResponse(saved);
     }
 
     @Cacheable(cacheNames = "profiles", key = "#id")
