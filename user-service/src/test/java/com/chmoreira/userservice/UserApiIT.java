@@ -104,4 +104,28 @@ class UserApiIT {
         mvc.perform(get(ME).header("Authorization", "Bearer invalid"))
                 .andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void editsOnlyAuthenticatedAccount() throws Exception {
+        String first = email();
+        String second = email();
+        String bearer = createAndLogin(first);
+        createAndLogin(second);
+        Long otherId = users.findByEmail(second).orElseThrow().getId();
+        String body = json.writeValueAsString(Map.of("name", "Lia", "id", otherId, "email", second));
+        mvc.perform(patch(ME).header("Authorization", bearer)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.email").value(first));
+        assertEquals("Lia", users.findByEmail(first).orElseThrow().getName());
+        assertEquals("Ana", users.findByEmail(second).orElseThrow().getName());
+    }
+
+    @Test
+    void rejectsBlankName() throws Exception {
+        String bearer = createAndLogin(email());
+        mvc.perform(patch(ME).header("Authorization", bearer)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"name\":\" \"}"))
+                .andExpect(status().isBadRequest());
+    }
 }
