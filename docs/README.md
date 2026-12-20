@@ -150,3 +150,4 @@
 - [Aula 143 - Entregando uma versão no Minikube](aulas/143.md)
 - [Aula 144 - Validando a entrega via port-forward](aulas/144.md)
 - [Aula 145 - Isolando o controlador Jenkins](aulas/145.md)
+- [Aula 146 - Separando análise de qualidade e registro de imagens](aulas/146.md)

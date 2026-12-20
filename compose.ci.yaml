@@ -6,5 +6,23 @@ services:
       - "127.0.0.1:8082:8080"
     volumes:
       - jenkins_home:/var/jenkins_home
+  sonarqube:
+    image: sonarqube:community
+    profiles: ["quality"]
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - sonar_data:/opt/sonarqube/data
+      - sonar_extensions:/opt/sonarqube/extensions
+  registry:
+    image: registry:2.8.3
+    profiles: ["registry"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - registry_data:/var/lib/registry
 volumes:
+  registry_data:
+  sonar_data:
+  sonar_extensions:
   jenkins_home:
