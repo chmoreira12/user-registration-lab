@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NameEditor } from './NameEditor'
+import { Welcome } from './Welcome'
 import { api } from './api'
 import { ApiError, message } from './http'
 import type { Account } from './types'
@@ -35,6 +36,7 @@ export function Profile({ token, logout }: Access) {
         <dt>Identificador</dt><dd>#{account.id}</dd>
         <dt>Conta criada em</dt><dd>{new Date(account.createdAt).toLocaleDateString('pt-BR')}</dd>
       </dl>
+      <Welcome token={token} logout={logout} />
     </>}
   </section>
 }

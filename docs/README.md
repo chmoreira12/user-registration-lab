@@ -96,3 +96,4 @@
 - [Aula 092 - Corrigindo o destino da DLT com um teste de integração](aulas/092.md)
 - [Aula 093 - Carregando o perfil autenticado](aulas/093.md)
 - [Aula 094 - Editando o nome e refletindo o PATCH](aulas/094.md)
+- [Aula 095 - Acompanhando a notificação assíncrona](aulas/095.md)
