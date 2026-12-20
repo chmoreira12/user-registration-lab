@@ -17,9 +17,18 @@ case "${1:-up}" in
     compose up -d --build --wait
     echo "Registro em http://127.0.0.1:8088"
     ;;
+  monitor)
+    if [[ ! -s .local/grafana-password ]]; then
+      mkdir -p .local
+      (umask 077 && openssl rand -hex 18 > .local/grafana-password)
+    fi
+    export GRAFANA_PASSWORD=$(cat .local/grafana-password)
+    compose --profile monitor up -d prometheus grafana
+    echo "Grafana em http://127.0.0.1:3000. Usuário admin e senha em .local/grafana-password"
+    ;;
   ps) compose --profile '*' ps ;;
   logs) shift; compose --profile '*' logs -f "$@" ;;
   down) compose --profile '*' down ;;
   smoke) LAB_URL=http://127.0.0.1:8088 python3 scripts/smoke.py ;;
-  *) echo "Use up, ps, logs, smoke ou down." >&2; exit 2 ;;
+  *) echo "Use up, monitor, ps, logs, smoke ou down." >&2; exit 2 ;;
 esac
