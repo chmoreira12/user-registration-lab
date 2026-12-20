@@ -163,3 +163,4 @@
 - [Aula 156 - Ensaiando escala, atualização e rollback](aulas/156.md)
 - [Aula 157 - Configurando um agente Jenkins no Ubuntu](aulas/157.md)
 - [Aula 158 - Relacionando métricas, logs e falhas](aulas/158.md)
+- [Aula 159 - Seguindo uma requisição pela arquitetura completa](aulas/159.md)
