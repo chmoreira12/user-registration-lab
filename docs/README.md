@@ -47,3 +47,4 @@
 - [Aula 045 - Verificando OpenAPI e CORS](aulas/045.md)
 - [Aula 046 - Medindo a cobertura com JaCoCo](aulas/046.md)
 - [Aula 047 - Exercitando a API por HTTP](aulas/047.md)
+- [Aula 048 - Reproduzindo a Parte 1 na máquina local](aulas/048.md)
