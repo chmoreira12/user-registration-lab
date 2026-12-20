@@ -91,3 +91,4 @@
 - [Aula 087 - Chamando duas APIs pela mesma interface](aulas/087.md)
 - [Aula 088 - Reutilizando campos acessíveis](aulas/088.md)
 - [Aula 089 - Implementando o cadastro no React](aulas/089.md)
+- [Aula 090 - Enviando as credenciais de login](aulas/090.md)
