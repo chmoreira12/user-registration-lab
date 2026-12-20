@@ -153,3 +153,4 @@
 - [Aula 146 - Separando análise de qualidade e registro de imagens](aulas/146.md)
 - [Aula 147 - Medindo a cobertura do Notification Service](aulas/147.md)
 - [Aula 148 - Verificando infraestrutura antes de executar](aulas/148.md)
+- [Aula 149 - Construindo a pipeline declarativa - parte 1](aulas/149.md)
