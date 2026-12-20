@@ -123,3 +123,4 @@
 - [Aula 116 - Servindo as rotas do React com Nginx](aulas/116.md)
 - [Aula 117 - Roteando as duas APIs pelo mesmo endereço](aulas/117.md)
 - [Aula 118 - Entregando o frontend como arquivos estáticos](aulas/118.md)
+- [Aula 119 - Conectando os serviços pelo Compose - parte 1](aulas/119.md)

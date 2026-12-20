@@ -1,0 +1,28 @@
+services:
+  user-service:
+    image: registration-lab/user-service:${IMAGE_TAG:-local}
+    build: ./user-service
+    user: "${LAB_UID:-1000}:${LAB_GID:-1000}"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/user_db
+      SPRING_DATA_REDIS_HOST: redis
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_PRIVATE_KEY: file:/keys/private.pem
+      JWT_PUBLIC_KEY: file:/keys/public.pem
+    volumes:
+      - ./.local/public.pem:/keys/public.pem:ro
+      - ./.local/private.pem:/keys/private.pem:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+      start_period: 20s
