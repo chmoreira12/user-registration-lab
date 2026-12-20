@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${PG_TEST_URL:jdbc:tc:postgresql:16-alpine:///notification_test}
+    username: ${PG_TEST_USER:postgres}
+    password: ${PG_TEST_PASSWORD:test}
+  kafka:
+    consumer:
+      group-id: welcome-test-${random.uuid}
+logging:
+  level:
+    org.apache.kafka: WARN
