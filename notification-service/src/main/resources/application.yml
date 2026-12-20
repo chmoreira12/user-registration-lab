@@ -1,0 +1,8 @@
+server:
+  address: 127.0.0.1
+  port: ${NOTIFICATION_PORT:8081}
+spring:
+  application:
+    name: notification-service
+  config:
+    import: optional:file:../.env[.properties]
