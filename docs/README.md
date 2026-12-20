@@ -57,3 +57,4 @@
 - [Aula 053 - Mantendo o perfil disponível sem Redis](aulas/053.md)
 - [Aula 054 - Testando o ciclo do cache com Redis real](aulas/054.md)
 - [Aula 055 - Preparando chaves locais para dois serviços](aulas/055.md)
+- [Aula 056 - Mantendo os tokens válidos após reiniciar](aulas/056.md)
