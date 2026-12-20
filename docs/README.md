@@ -12,3 +12,4 @@
 - [Aula 010 - Buscando usuários por e-mail](aulas/010.md)
 - [Aula 011 - Validando os dados de cadastro](aulas/011.md)
 - [Aula 012 - Delimitando as entradas de login e edição](aulas/012.md)
+- [Aula 013 - Expondo somente os campos do perfil](aulas/013.md)
