@@ -6,6 +6,7 @@ services:
       - "127.0.0.1:9090:9090"
     volumes:
       - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
       - metrics:/prometheus
     command:
       - --config.file=/etc/prometheus/prometheus.yml

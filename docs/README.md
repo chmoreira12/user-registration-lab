@@ -128,3 +128,4 @@
 - [Aula 121 - Testando as rotas por um ponto de entrada](aulas/121.md)
 - [Aula 122 - Iniciando a aplicação completa no Ubuntu](aulas/122.md)
 - [Aula 123 - Coletando métricas das duas APIs](aulas/123.md)
+- [Aula 124 - Sinalizando a falta de coleta](aulas/124.md)

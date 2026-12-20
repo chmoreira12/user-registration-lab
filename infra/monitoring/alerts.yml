@@ -1,0 +1,10 @@
+groups:
+  - name: registration
+    rules:
+      - alert: ApiUnavailable
+        expr: up{job="registration"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Sem coleta em {{ $labels.instance }} por um minuto"
