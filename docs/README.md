@@ -6,3 +6,4 @@
 - [Aula 004 - Separando o perfil local](aulas/004.md)
 - [Aula 005 - Subindo o PostgreSQL com Docker Compose](aulas/005.md)
 - [Aula 006 - Conectando JPA ao PostgreSQL](aulas/006.md)
+- [Aula 007 - Separando migrations do mapeamento JPA](aulas/007.md)
