@@ -65,5 +65,12 @@ pipeline {
                 sh 'bash scripts/publish.sh "$IMAGE_TAG"'
             }
         }
+        stage('Minikube') {
+            when { expression { params.DEPLOY } }
+            steps {
+                sh 'bash scripts/deploy.sh "$IMAGE_TAG"'
+                sh 'bash scripts/cluster-smoke.sh'
+            }
+        }
     }
 }
