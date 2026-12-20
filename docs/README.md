@@ -102,3 +102,4 @@
 - [Aula 098 - Testando o formulário com Vitest](aulas/098.md)
 - [Aula 099 - Verificando a sessão e a edição pela interface](aulas/099.md)
 - [Aula 100 - Conferindo a entrega entre as duas APIs](aulas/100.md)
+- [Aula 101 - Preparando a execução local - parte 1](aulas/101.md)
