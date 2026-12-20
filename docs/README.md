@@ -83,3 +83,4 @@
 - [Aula 079 - Consumindo o evento com KafkaListener](aulas/079.md)
 - [Aula 080 - Aplicando retry, backoff e Dead Letter Topic](aulas/080.md)
 - [Aula 081 - Isolando Kafka e PostgreSQL nos testes](aulas/081.md)
+- [Aula 082 - Verificando recuperação e idempotência](aulas/082.md)

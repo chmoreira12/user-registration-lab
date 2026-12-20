@@ -49,4 +49,23 @@ class NotificationIT {
     void requiresLogin() throws Exception {
         mvc.perform(get("/api/v1/notifications/me")).andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void deliversOnceAndRecoversFailedEvent() throws Exception {
+        long id = java.util.concurrent.ThreadLocalRandom.current().nextLong(1, Long.MAX_VALUE);
+        var event = new UserRegistered(UUID.randomUUID(), id, "Ana", Instant.now());
+        notifications.failed(event);
+        assertEquals(Notification.Status.FAILED, notifications.current(id).status());
+
+        kafka.send("user.registered", Long.toString(id), json.writeValueAsString(event))
+                .get(10, TimeUnit.SECONDS);
+        await().atMost(Duration.ofSeconds(30)).untilAsserted(() ->
+                assertEquals(Notification.Status.PROCESSED, notifications.current(id).status()));
+
+        var processed = notifications.current(id);
+        assertEquals("Boas-vindas, Ana!", processed.message());
+        notifications.welcome(event);
+        notifications.failed(event);
+        assertEquals(processed, notifications.current(id));
+    }
 }
