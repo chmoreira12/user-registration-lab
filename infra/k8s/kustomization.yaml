@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: registration
+resources:
+- config.yaml
+- postgres.yaml
+- notification-db.yaml
+- redis.yaml
+- kafka.yaml
+- user-service.yaml
+- notification-service.yaml
+- frontend.yaml

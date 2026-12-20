@@ -143,3 +143,4 @@
 - [Aula 136 - Publicando o User Service no cluster](aulas/136.md)
 - [Aula 137 - Publicando o consumidor no cluster](aulas/137.md)
 - [Aula 138 - Publicando o proxy e o React](aulas/138.md)
+- [Aula 139 - Agrupando os manifestos com Kustomize](aulas/139.md)
