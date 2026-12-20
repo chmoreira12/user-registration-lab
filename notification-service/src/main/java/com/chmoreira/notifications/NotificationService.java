@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class NotificationService {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(NotificationService.class);
     private final NotificationRepository notifications;
 
     public NotificationService(NotificationRepository notifications) {
@@ -16,5 +17,18 @@ public class NotificationService {
         return notifications.findByUserId(userId)
                 .map(NotificationView::from)
                 .orElseGet(NotificationView::pending);
+    }
+
+    @Transactional
+    public void welcome(UserRegistered event) {
+        String message = "Boas-vindas, " + event.name() + "!";
+        if (notifications.process(event.eventId(), event.userId(), message) == 1) {
+            log.info("Envio simulado de boas-vindas para a conta {}", event.userId());
+        }
+    }
+
+    @Transactional
+    public void failed(UserRegistered event) {
+        notifications.fail(event.eventId(), event.userId());
     }
 }
