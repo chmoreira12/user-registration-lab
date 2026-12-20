@@ -26,3 +26,4 @@
 - [Aula 024 - Autenticando com AuthenticationManager](aulas/024.md)
 - [Aula 025 - Configurando assinatura JWT - parte 1](aulas/025.md)
 - [Aula 026 - Configurando assinatura JWT - parte 2](aulas/026.md)
+- [Aula 027 - Emitindo um token de acesso](aulas/027.md)
