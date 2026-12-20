@@ -37,4 +37,27 @@ class UserServiceTest {
         assertEquals("ana@example.com", response.email());
         assertEquals("Ana", response.name());
     }
+
+    @Test
+    void avoidsWritingDuplicates() {
+        when(users.findByEmail("ana@example.com"))
+                .thenReturn(Optional.of(new User("Ana", "ana@example.com", "hash")));
+        assertThrows(DuplicateEmailException.class, () -> service.register(request));
+        verifyNoInteractions(encoder);
+        verify(users, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void reportsMissingProfile() {
+        assertThrows(UserNotFoundException.class, () -> service.profile(8L));
+    }
+
+    @Test
+    void changesOnlyName() {
+        var account = new User("Ana", "ana@example.com", "hash");
+        when(users.findById(1L)).thenReturn(Optional.of(account));
+        var response = service.rename(1L, " Lia ");
+        assertEquals("Lia", response.name());
+        assertEquals("ana@example.com", response.email());
+    }
 }

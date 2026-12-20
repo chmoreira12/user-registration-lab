@@ -39,3 +39,4 @@
 - [Aula 037 - Incluindo exemplos nos DTOs](aulas/037.md)
 - [Aula 038 - Testando os limites das credenciais com JUnit](aulas/038.md)
 - [Aula 039 - Isolando o cadastro com Mockito](aulas/039.md)
+- [Aula 040 - Verificando erros e alterações de perfil](aulas/040.md)
