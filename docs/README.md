@@ -95,3 +95,4 @@
 - [Aula 091 - Protegendo rotas e limitando a sessão](aulas/091.md)
 - [Aula 092 - Corrigindo o destino da DLT com um teste de integração](aulas/092.md)
 - [Aula 093 - Carregando o perfil autenticado](aulas/093.md)
+- [Aula 094 - Editando o nome e refletindo o PATCH](aulas/094.md)

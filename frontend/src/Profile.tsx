@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { NameEditor } from './NameEditor'
 import { api } from './api'
 import { ApiError, message } from './http'
 import type { Account } from './types'
@@ -28,7 +29,7 @@ export function Profile({ token, logout }: Access) {
     {error && <p role="alert">{error} <button className="link" onClick={() => setAttempt(attempt + 1)}>Tentar de novo</button></p>}
     {!account && !error && <p>Carregando perfil…</p>}
     {account && <>
-      <p className="identity">{account.name}</p>
+      <NameEditor account={account} token={token} logout={logout} onSave={setAccount} />
       <dl>
         <dt>E-mail</dt><dd>{account.email}</dd>
         <dt>Identificador</dt><dd>#{account.id}</dd>
