@@ -1,0 +1,34 @@
+package com.chmoreira.userservice.service;
+
+import com.chmoreira.userservice.dto.RegisterRequest;
+import com.chmoreira.userservice.dto.UserResponse;
+import com.chmoreira.userservice.entity.User;
+import com.chmoreira.userservice.exception.DuplicateEmailException;
+import com.chmoreira.userservice.mapper.UserMapper;
+import com.chmoreira.userservice.repository.UserRepository;
+import com.chmoreira.userservice.security.Credentials;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class UserService {
+    private final UserRepository users;
+    private final PasswordEncoder encoder;
+
+    public UserService(UserRepository users, PasswordEncoder encoder) {
+        this.users = users;
+        this.encoder = encoder;
+    }
+
+    @Transactional
+    public UserResponse register(RegisterRequest request) {
+        Credentials.checkPassword(request.password());
+        String email = Credentials.email(request.email());
+        if (users.findByEmail(email).isPresent()) {
+            throw new DuplicateEmailException();
+        }
+        User user = new User(request.name().strip(), email, encoder.encode(request.password()));
+        return UserMapper.toResponse(users.saveAndFlush(user));
+    }
+}

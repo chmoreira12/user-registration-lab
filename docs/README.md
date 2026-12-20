@@ -16,3 +16,4 @@
 - [Aula 014 - Configurando BCrypt](aulas/014.md)
 - [Aula 015 - Representando erros de negócio](aulas/015.md)
 - [Aula 016 - Normalizando o e-mail e verificando o limite do BCrypt](aulas/016.md)
+- [Aula 017 - Persistindo o cadastro em uma transação](aulas/017.md)
