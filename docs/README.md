@@ -148,3 +148,4 @@
 - [Aula 141 - Limitando o HPA às três partições](aulas/141.md)
 - [Aula 142 - Versionando imagens com o commit](aulas/142.md)
 - [Aula 143 - Entregando uma versão no Minikube](aulas/143.md)
+- [Aula 144 - Validando a entrega via port-forward](aulas/144.md)
