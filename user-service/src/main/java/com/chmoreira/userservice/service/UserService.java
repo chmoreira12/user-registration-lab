@@ -9,6 +9,8 @@ import com.chmoreira.userservice.mapper.UserMapper;
 import com.chmoreira.userservice.repository.UserRepository;
 import com.chmoreira.userservice.security.Credentials;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,6 +35,7 @@ public class UserService {
         return UserMapper.toResponse(users.saveAndFlush(user));
     }
 
+    @Cacheable(cacheNames = "profiles", key = "#id")
     @Transactional(readOnly = true)
     public UserResponse profile(Long id) {
         return UserMapper.toResponse(find(id));
@@ -42,6 +45,7 @@ public class UserService {
         return users.findById(id).orElseThrow(UserNotFoundException::new);
     }
 
+    @CacheEvict(cacheNames = "profiles", key = "#id")
     @Transactional
     public UserResponse rename(Long id, String name) {
         User user = find(id);
