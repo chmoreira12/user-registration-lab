@@ -22,3 +22,4 @@
 - [Aula 020 - Padronizando erros com ProblemDetail](aulas/020.md)
 - [Aula 021 - Tratando cadastros simultâneos](aulas/021.md)
 - [Aula 022 - Criando o endpoint de cadastro](aulas/022.md)
+- [Aula 023 - Carregando a conta com UserDetailsService](aulas/023.md)
