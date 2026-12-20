@@ -161,3 +161,4 @@
 - [Aula 154 - Garantindo a ferramenta usada pelo healthcheck](aulas/154.md)
 - [Aula 155 - Disputando o mesmo e-mail em duas requisições](aulas/155.md)
 - [Aula 156 - Ensaiando escala, atualização e rollback](aulas/156.md)
+- [Aula 157 - Configurando um agente Jenkins no Ubuntu](aulas/157.md)
