@@ -104,3 +104,4 @@
 - [Aula 100 - Conferindo a entrega entre as duas APIs](aulas/100.md)
 - [Aula 101 - Preparando a execução local - parte 1](aulas/101.md)
 - [Aula 102 - Preparando a execução local - parte 2](aulas/102.md)
+- [Aula 103 - Persistindo os logs de eventos do broker](aulas/103.md)
