@@ -31,10 +31,14 @@ server:
   port: ${SERVER_PORT:8080}
 
 management:
-  endpoints.web.exposure.include: health
+  endpoints.web.exposure.include: health,prometheus
   endpoint.health:
     show-details: never
     probes.enabled: true
     group:
       readiness.include: readinessState,db
       liveness.include: livenessState
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution.percentiles-histogram.http.server.requests: true
