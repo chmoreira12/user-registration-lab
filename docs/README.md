@@ -141,3 +141,4 @@
 - [Aula 134 - Executando o cache como Deployment](aulas/134.md)
 - [Aula 135 - Mantendo o log Kafka em volume persistente](aulas/135.md)
 - [Aula 136 - Publicando o User Service no cluster](aulas/136.md)
+- [Aula 137 - Publicando o consumidor no cluster](aulas/137.md)
