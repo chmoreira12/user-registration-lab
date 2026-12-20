@@ -116,3 +116,4 @@
 - [Aula 109 - Transportando o identificador na outbox - parte 1](aulas/109.md)
 - [Aula 110 - Transportando o identificador na outbox - parte 2](aulas/110.md)
 - [Aula 111 - Ativando logs JSON no perfil container](aulas/111.md)
+- [Aula 112 - Testando as sondas e a correlação persistida](aulas/112.md)

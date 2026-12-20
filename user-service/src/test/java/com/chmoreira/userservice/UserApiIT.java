@@ -19,6 +19,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
+@org.springframework.boot.test.autoconfigure.actuate.observability.AutoConfigureObservability
 @ActiveProfiles("test")
 @AutoConfigureMockMvc
 class UserApiIT {
@@ -146,5 +147,28 @@ class UserApiIT {
         mvc.perform(options(ME).header("Origin", "http://localhost:5174")
                         .header("Access-Control-Request-Method", "PATCH"))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void exposesProbesAndMetricsWithoutLogin() throws Exception {
+        for (String probe : java.util.List.of("liveness", "readiness")) {
+            mvc.perform(get("/actuator/health/" + probe))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("UP"));
+        }
+        mvc.perform(get("/actuator/prometheus")).andExpect(status().isOk());
+        mvc.perform(get("/actuator/env")).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void preservesCorrelationWhenRegistrationIsQueued() throws Exception {
+        String address = email();
+        mvc.perform(post(REGISTER).header("X-Correlation-ID", "aula112")
+                        .contentType(MediaType.APPLICATION_JSON).content(registration(address)))
+                .andExpect(status().isCreated())
+                .andExpect(header().string("X-Correlation-ID", "aula112"));
+        assertEquals("aula112", database.queryForObject("""
+                SELECT correlation_id FROM registration_outbox o JOIN users u ON u.id = o.user_id
+                WHERE u.email = ?
+                """, String.class, address));
     }
 }
