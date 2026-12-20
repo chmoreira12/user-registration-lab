@@ -17,7 +17,14 @@ public class RegistrationListener {
 
     @KafkaListener(topics = "user.registered")
     public void receive(String value) {
-        notifications.welcome(parse(value));
+        var event = parse(value);
+        String id = event.correlationId();
+        if (id == null || !id.matches("[A-Za-z0-9_-]{1,64}")) {
+            id = event.eventId().toString();
+        }
+        try (var ignored = org.slf4j.MDC.putCloseable("correlationId", id)) {
+            notifications.welcome(event);
+        }
     }
 
     UserRegistered parse(String value) {

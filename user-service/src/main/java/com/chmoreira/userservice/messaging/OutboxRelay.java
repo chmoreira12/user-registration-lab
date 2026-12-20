@@ -21,9 +21,10 @@ public class OutboxRelay {
     @Scheduled(fixedDelayString = "${lab.interval:2000}")
     public void flush() {
         for (var event : outbox.pending()) {
-            try {
+            try (var ignored = org.slf4j.MDC.putCloseable("correlationId", event.correlationId())) {
                 publisher.publish(event);
                 outbox.markPublished(event.eventId());
+                log.info("Evento {} publicado", event.eventId());
             } catch (InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 return;
