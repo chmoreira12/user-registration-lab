@@ -124,3 +124,4 @@
 - [Aula 117 - Roteando as duas APIs pelo mesmo endereço](aulas/117.md)
 - [Aula 118 - Entregando o frontend como arquivos estáticos](aulas/118.md)
 - [Aula 119 - Conectando os serviços pelo Compose - parte 1](aulas/119.md)
+- [Aula 120 - Conectando os serviços pelo Compose - parte 2](aulas/120.md)
