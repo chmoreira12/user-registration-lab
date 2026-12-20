@@ -29,3 +29,4 @@
 - [Aula 027 - Emitindo um token de acesso](aulas/027.md)
 - [Aula 028 - Coordenando credenciais e emissão do token](aulas/028.md)
 - [Aula 029 - Expondo o login e tratando credenciais inválidas](aulas/029.md)
+- [Aula 030 - Protegendo as rotas com SecurityFilterChain](aulas/030.md)
