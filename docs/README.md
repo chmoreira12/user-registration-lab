@@ -66,3 +66,4 @@
 - [Aula 062 - Validando o emissor no segundo serviço](aulas/062.md)
 - [Aula 063 - Consultando o resultado da própria conta](aulas/063.md)
 - [Aula 064 - Documentando a consulta de notificações](aulas/064.md)
+- [Aula 065 - Testando a consulta antes da entrega](aulas/065.md)
