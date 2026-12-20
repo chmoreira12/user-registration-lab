@@ -133,3 +133,4 @@
 - [Aula 126 - Construindo um painel com seis gráficos](aulas/126.md)
 - [Aula 127 - Medindo latência de leitura com k6](aulas/127.md)
 - [Aula 128 - Preservando a origem no proxy HTTP](aulas/128.md)
+- [Aula 129 - Criando o laboratório no Minikube](aulas/129.md)
