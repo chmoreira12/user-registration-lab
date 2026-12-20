@@ -108,3 +108,6 @@
 - [Aula 103 - Persistindo os logs de eventos do broker](aulas/103.md)
 - [Aula 104 - Investigando cache, falhas e recuperação](aulas/104.md)
 - [Aula 105 - Reproduzindo o laboratório completo](aulas/105.md)
+
+## Parte 3 · Operação e entrega contínua
+- [Aula 106 - Distinguindo vida e prontidão com Actuator](aulas/106.md)

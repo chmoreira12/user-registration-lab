@@ -24,3 +24,12 @@ spring:
       ack-mode: record
     producer:
       acks: all
+
+management:
+  endpoints.web.exposure.include: health
+  endpoint.health:
+    show-details: never
+    probes.enabled: true
+    group:
+      readiness.include: readinessState,db
+      liveness.include: livenessState
