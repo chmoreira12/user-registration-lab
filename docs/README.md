@@ -48,3 +48,6 @@
 - [Aula 046 - Medindo a cobertura com JaCoCo](aulas/046.md)
 - [Aula 047 - Exercitando a API por HTTP](aulas/047.md)
 - [Aula 048 - Reproduzindo a Parte 1 na máquina local](aulas/048.md)
+
+## Parte 2 · Serviços e interface
+- [Aula 049 - Subindo o Redis para dados temporários](aulas/049.md)
