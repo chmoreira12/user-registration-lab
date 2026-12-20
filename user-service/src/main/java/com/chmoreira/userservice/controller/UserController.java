@@ -1,6 +1,8 @@
 package com.chmoreira.userservice.controller;
 
 import com.chmoreira.userservice.dto.UserResponse;
+import com.chmoreira.userservice.dto.RenameRequest;
+import jakarta.validation.Valid;
 import com.chmoreira.userservice.service.UserService;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -18,5 +20,10 @@ public class UserController {
     @GetMapping
     public UserResponse profile(@AuthenticationPrincipal Jwt jwt) {
         return users.profile(Long.valueOf(jwt.getSubject()));
+    }
+
+    @PatchMapping
+    public UserResponse rename(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody RenameRequest request) {
+        return users.rename(Long.valueOf(jwt.getSubject()), request.name());
     }
 }

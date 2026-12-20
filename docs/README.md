@@ -32,3 +32,4 @@
 - [Aula 030 - Protegendo as rotas com SecurityFilterChain](aulas/030.md)
 - [Aula 031 - Liberando o frontend local com CORS](aulas/031.md)
 - [Aula 032 - Consultando o perfil do usuário autenticado](aulas/032.md)
+- [Aula 033 - Atualizando o perfil com PATCH](aulas/033.md)
