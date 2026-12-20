@@ -37,3 +37,4 @@
 - [Aula 035 - Habilitando OpenAPI e Swagger UI](aulas/035.md)
 - [Aula 036 - Documentando operações e respostas HTTP](aulas/036.md)
 - [Aula 037 - Incluindo exemplos nos DTOs](aulas/037.md)
+- [Aula 038 - Testando os limites das credenciais com JUnit](aulas/038.md)
