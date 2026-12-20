@@ -1,0 +1,10 @@
+name: registration-ci
+services:
+  jenkins:
+    build: ./infra/ci
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+volumes:
+  jenkins_home:
