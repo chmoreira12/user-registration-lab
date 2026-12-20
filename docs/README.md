@@ -97,3 +97,4 @@
 - [Aula 093 - Carregando o perfil autenticado](aulas/093.md)
 - [Aula 094 - Editando o nome e refletindo o PATCH](aulas/094.md)
 - [Aula 095 - Acompanhando a notificação assíncrona](aulas/095.md)
+- [Aula 096 - Compondo as telas com um layout compartilhado](aulas/096.md)
